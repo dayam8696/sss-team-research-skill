@@ -199,7 +199,7 @@ def test_directory_edition_in_sync_and_allowed_types():
     assert filecmp.cmp(os.path.join(repo, ".claude-plugin", "plugin.json"), os.path.join(lite, ".claude-plugin", "plugin.json"), shallow=False)
     for dirpath, _, files in os.walk(lite):
         for f in files:
-            assert f == "LICENSE" or f.rsplit(".", 1)[-1] in {"md", "json", "yaml", "png"}, os.path.join(dirpath, f)
+            assert f == "LICENSE" or f.rsplit(".", 1)[-1] in {"md", "json", "yaml"}, os.path.join(dirpath, f)
             with open(os.path.join(dirpath, f), "rb") as fh:
                 assert not fh.read(2) == b"#!", f
 
