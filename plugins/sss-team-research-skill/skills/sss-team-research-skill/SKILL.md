@@ -1,6 +1,6 @@
 ---
 name: sss-team-research-skill
-description: SSS Team Research Skill. Helps you plan, write, structure and review research papers, and make figures and diagrams for them. Covers empirical studies, systematic and literature reviews, bibliometric analyses and position papers. Use it whenever someone wants to write or improve any part of a paper (title, abstract, introduction, related work, literature review, methodology, results, discussion, limitations, conclusion), structure a paper or thesis chapter, frame research questions or contributions, design a methodology (experiments, PRISMA protocol, search strings, bibliometric pipeline), draw a framework, pipeline, taxonomy or PRISMA diagram (draw.io, Mermaid, TikZ) or a results chart (matplotlib), or review a draft before submission. Use it even when the user only uploads a paper or draft PDF and asks for help with it, or names "SSS", "SSS team" or "SSS Team Research Skill".
+description: SSS Team Research Skill. Helps you plan, write, structure and review research papers, and make figures and diagrams for them. Covers empirical studies, systematic and literature reviews, bibliometric analyses and position papers. Use it whenever someone wants to write or improve any part of a paper (title, abstract, introduction, related work, literature review, methodology, results, discussion, limitations, conclusion), structure a paper or thesis chapter, frame research questions or contributions, design a methodology (experiments, PRISMA protocol, search strings, bibliometric pipeline), draw a framework, pipeline, taxonomy or PRISMA diagram (drawio, Mermaid, TikZ) or a results chart (matplotlib), or review a draft before submission. Use it even when the user only uploads a paper or draft PDF and asks for help with it, or names "SSS", "SSS team" or "SSS Team Research Skill".
 license: MIT
 ---
 
@@ -53,7 +53,7 @@ Ask at most 3 questions in one go. If an answer is missing but a sensible defaul
 | Position paper argument, alternative views, call to action | `references/type-position.md` |
 | **SSS house figure standard** (methodology pipeline, double-stage search, PRISMA selection flow, taxonomy, results charts) | `references/sss-figure-standards.md` |
 | Choosing a figure type, captions, figure review | `references/figures.md` |
-| Building draw.io / Mermaid / TikZ diagrams and matplotlib charts | `references/diagram-tools.md` |
+| Building drawio / Mermaid / TikZ diagrams and matplotlib charts | `references/diagram-tools.md` |
 | Pre-submission review report | `references/review-checklist.md` |
 
 The type files describe the **SSS house style**: section order, RQ and comparison tables, result order, figure sets and caption habits, distilled from 28 SSS team papers. Follow that style by default. Always apply each file's **Guardrails** section, which fixes the weaknesses reviewers most often raise. If the user's venue template conflicts with the house style, the venue wins. `references/exemplars.md` lists the source papers. Read it only when the user asks where the patterns come from or wants examples to read.
@@ -76,12 +76,12 @@ Figures are where the SSS standard is most visible, so read `references/sss-figu
 - Empirical methodology pipeline: write a JSON spec, then run `scripts/pipeline_drawio.py spec.json fig.drawio`.
 - Systematic review search and selection: `scripts/double_stage_drawio.py` (the team's double-stage figure). Add `scripts/prisma_drawio.py` (classic PRISMA 2020) when the journal requires it.
 - Bibliometric PRISMA selection flow: `scripts/selection_flow_drawio.py` (phase bands, exclusion criteria, summary cards).
-- Taxonomy, concept or other diagrams: draw.io XML by hand, following the standards file.
+- Taxonomy, concept or other diagrams: drawio XML by hand, following the standards file.
 - Results charts: a matplotlib script using `assets/paper_style.py` (`faceted_bars`, `trend_dual_axis`, `lollipop`) on the user's real data, saved as PDF and 300-dpi PNG.
 
-**When the scripts are missing.** The directory edition of this skill ships without `scripts/` and `assets/paper_style.py`. If they are not in this skill folder, build the same figure yourself: write the `.drawio` XML directly, following the layout rules in sss-figure-standards.md and the XML rules in diagram-tools.md, and write the matplotlib code inline with the same style (Okabe-Ito colours, sans-serif 8-10 pt, PDF plus 300-dpi PNG). Check the counts by hand: each box equals the box above minus its exclusions, and the final N matches the text. The full edition with the generators is at https://github.com/dayam8696/sss-team-research-skill.
+**When the scripts are missing.** The directory edition of this skill ships without `scripts/` and `assets/paper_style.py`. If they are not in this skill folder, build the same figure yourself: write the `.drawio` XML directly, following the layout rules in sss-figure-standards.md and the XML rules in diagram-tools.md, and write the matplotlib code inline with the same style (Okabe-Ito colours, sans-serif 8-10 pt, PDF plus 300-dpi PNG). Check the counts by hand: each box equals the box above minus its exclusions, and the final N matches the text.
 
-All scripts check the counts. If the numbers do not add up, show the user the error instead of drawing the figure. If draw.io Desktop is installed, render a PNG preview (`draw.io -x -f png -o fig.png fig.drawio`), look at it, and fix any overlaps before you hand it over.
+All scripts check the counts. If the numbers do not add up, show the user the error instead of drawing the figure. Before you hand the figure over, read the XML back and check that no boxes or labels overlap.
 
 Always deliver a caption with the figure: first sentence says what it shows, second says the takeaway. All tools here are free and need no API key.
 

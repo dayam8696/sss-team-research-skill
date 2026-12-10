@@ -188,20 +188,24 @@ def test_chart_helpers_render():
             assert all(os.path.getsize(p) > 1000 for p in save(f, os.path.join(d, f"f{i}")))
 
 
-def test_directory_edition_in_sync_and_allowed_types():
-    """plugins/ copy must match the full skill's Markdown/YAML and hold only directory-allowed file types."""
-    import filecmp
+def test_directory_edition_in_sync_and_clean():
+    """plugins/ copy must equal a fresh sanitized build and hold no URLs, commands or non-text files."""
+    import importlib.util
     repo = os.path.join(os.path.dirname(__file__), "..")
-    lite = os.path.join(repo, "plugins", "sss-team-research-skill")
-    lite_skill = os.path.join(lite, "skills", "sss-team-research-skill")
-    for rel in ["SKILL.md", "agents/openai.yaml"] + ["references/" + f for f in os.listdir(os.path.join(ROOT, "references"))]:
-        assert filecmp.cmp(os.path.join(ROOT, rel), os.path.join(lite_skill, rel), shallow=False), f"stale: {rel} (run bash build.sh)"
-    assert filecmp.cmp(os.path.join(repo, ".claude-plugin", "plugin.json"), os.path.join(lite, ".claude-plugin", "plugin.json"), shallow=False)
-    for dirpath, _, files in os.walk(lite):
+    spec = importlib.util.spec_from_file_location("de", os.path.join(repo, "tools", "directory_edition.py"))
+    de = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(de)
+    lite_skill = os.path.join(de.OUT, "skills", "sss-team-research-skill")
+    for rel in ["SKILL.md"] + ["references/" + f for f in os.listdir(os.path.join(ROOT, "references"))]:
+        want = de.sanitize(open(os.path.join(ROOT, rel), encoding="utf-8").read())
+        assert open(os.path.join(lite_skill, rel), encoding="utf-8").read() == want, f"stale: {rel} (run bash build.sh)"
+    for dirpath, _, files in os.walk(de.OUT):
         for f in files:
             assert f == "LICENSE" or f.rsplit(".", 1)[-1] in {"md", "json", "yaml"}, os.path.join(dirpath, f)
-            with open(os.path.join(dirpath, f), "rb") as fh:
-                assert not fh.read(2) == b"#!", f
+            text = open(os.path.join(dirpath, f), encoding="utf-8").read()
+            assert not text.startswith("#!"), f
+            assert not de.problems(text), (f, de.problems(text))
+    assert de.problems("see https://x.y and draw.io") and not de.problems(de.sanitize("use draw.io (diagrams.net)"))
 
 
 if __name__ == "__main__":

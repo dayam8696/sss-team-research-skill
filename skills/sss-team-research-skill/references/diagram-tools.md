@@ -27,10 +27,10 @@ Minimal structure. Cells `0` and `1` are required. Every other cell is a vertex 
       <root>
         <mxCell id="0"/>
         <mxCell id="1" parent="0"/>
-        <mxCell id="data" value="Data collection&lt;br&gt;(n = 7,428 prompts)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;fontSize=12;" vertex="1" parent="1">
+        <mxCell id="data" value="Data collection (n = 7,428 prompts)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;fontSize=12;" vertex="1" parent="1">
           <mxGeometry x="40" y="160" width="160" height="70" as="geometry"/>
         </mxCell>
-        <mxCell id="model" value="&lt;b&gt;Proposed audit&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#0072B2;strokeWidth=2;fontSize=12;" vertex="1" parent="1">
+        <mxCell id="model" value="Proposed audit" style="rounded=1;fontStyle=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#0072B2;strokeWidth=2;fontSize=12;" vertex="1" parent="1">
           <mxGeometry x="260" y="150" width="190" height="90" as="geometry"/>
         </mxCell>
         <mxCell id="e1" style="endArrow=block;html=1;strokeColor=#333333;" edge="1" parent="1" source="data" target="model">
@@ -44,7 +44,7 @@ Minimal structure. Cells `0` and `1` are required. Every other cell is a vertex 
 
 Rules for writing it:
 - Give every cell a unique, readable `id` (for example `data`, `model`, `eval`).
-- Escape HTML inside `value`: `&lt;br&gt;` for a line break, `&amp;` for &.
+- Inside `value`, write less-than, greater-than and ampersand as XML entities. With `html=1`, an escaped `br` tag gives a line break.
 - Lay boxes out on a grid (x and y in multiples of 10). Leave 50-60 px gaps between stages in a left-to-right pipeline.
 - Group a stage with a container: a large rounded rectangle with `dashed=1;fillColor=none;` and the label at the top (`verticalAlign=top;`).
 - Colours: grey `#F5F5F5`/`#666666` for standard parts, and one accent (blue `#DAE8FC`/`#0072B2`, thicker stroke) for the contribution. Use orange `#E69F00` sparingly for a second category.

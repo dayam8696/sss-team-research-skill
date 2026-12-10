@@ -53,12 +53,12 @@ Fill in every bracket. If the user has not given a value, leave it as a `[DATA: 
 > **3.1 Data source.** We retrieved records from [Scopus / Web of Science] because [it indexes the core journals and conferences of the field / it provides the cited references needed for co-citation analysis]. We discuss single-database bias in Section 6.
 >
 > **3.2 Search strategy.** On [exact date] we queried [field code, e.g. TITLE-ABS-KEY] with:
-> `TITLE-ABS-KEY(("term A1" OR "term A2*" OR ...) AND ("term B1" OR "term B2" OR ...))`
+> TITLE-ABS-KEY(("term A1" OR "term A2*" OR ...) AND ("term B1" OR "term B2" OR ...))
 > We limited results to [start year]-[end year], [document types] and [language]. [Start year] marks [trigger event]. [End year] is partial (data to [date]).
 >
 > **3.3 Screening.** The search returned [N0] records. Applying EC-I [criterion] left [N1], EC-II [criterion] left [N2], and title/abstract screening by [k] reviewers left [N3] (agreement [kappa or % on a sample of n]). Figure [x] shows the flow.
 >
-> **3.4 Data cleaning.** We exported [BibTeX/CSV] and merged author, institution and keyword variants with a thesaurus ([n] merges, e.g. "machine-learning" -> "machine learning"). We removed generic Keywords Plus terms ("human", "article", "female").
+> **3.4 Data cleaning.** We exported [BibTeX/CSV] and merged author, institution and keyword variants with a thesaurus ([n] merges, e.g. "machine-learning" becomes "machine learning"). We removed generic Keywords Plus terms ("human", "article", "female").
 >
 > **3.5 Tools and settings.** We used [bibliometrix vX via Biblioshiny] for performance analysis, production over time, thematic maps and thematic evolution; [VOSviewer vX] for co-authorship, co-citation, bibliographic coupling and keyword co-occurrence networks ([full/fractional] counting, minimum thresholds in each figure caption); and [CiteSpace vX] for keyword timelines and bursts. Each tool is used for the output it alone provides.
 >

@@ -1,14 +1,11 @@
 {
   "name": "sss-team-research-skill",
   "displayName": "SSS Team Research Skill",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Plan, write, structure and review research papers (empirical, systematic review, bibliometric, position) and make editable methodology, PRISMA and results figures.",
   "author": {
-    "name": "Dayam Nadeem",
-    "url": "https://github.com/dayam8696"
+    "name": "Dayam Nadeem"
   },
-  "homepage": "https://github.com/dayam8696/sss-team-research-skill",
-  "repository": "https://github.com/dayam8696/sss-team-research-skill",
   "license": "MIT",
   "keywords": [
     "research",
@@ -19,9 +16,5 @@
     "prisma",
     "drawio",
     "figures"
-  ],
-  "documentationUrl": "https://github.com/dayam8696/sss-team-research-skill#readme",
-  "supportUrl": "https://github.com/dayam8696/sss-team-research-skill/issues",
-  "privacyPolicyUrl": "https://github.com/dayam8696/sss-team-research-skill/blob/main/PRIVACY.md",
-  "termsOfServiceUrl": "https://github.com/dayam8696/sss-team-research-skill/blob/main/TERMS.md"
+  ]
 }

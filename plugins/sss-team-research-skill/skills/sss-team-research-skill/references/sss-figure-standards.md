@@ -2,7 +2,7 @@
 
 This file describes how SSS team figures look, based on a visual review of the team's published figures. When anyone asks for a methodology, selection, taxonomy or results figure, match this standard. A plain grey box chart is below the standard.
 
-Each figure type has a generator script that produces an editable draw.io file in the house style. If `scripts/` exists in this skill folder, use the script and then adjust the result by hand. If it does not (the directory edition), write the draw.io XML directly from the same spec and layout rules, and check every count by hand.
+Each figure type has a generator script that produces an editable drawio file in the house style. If `scripts/` exists in this skill folder, use the script and then adjust the result by hand. If it does not (the directory edition), write the drawio XML directly from the same spec and layout rules, and check every count by hand.
 
 | Figure | Paper type | Generator |
 |---|---|---|
@@ -10,7 +10,7 @@ Each figure type has a generator script that produces an editable draw.io file i
 | B. Double-stage search and selection | Systematic review | `scripts/double_stage_drawio.py spec.json` |
 | C. PRISMA selection flow (house style) | Bibliometric, and reviews that want PRISMA boxes | `scripts/selection_flow_drawio.py spec.json` |
 | D. Classic PRISMA 2020 | Journals that require the official template | `scripts/prisma_drawio.py` |
-| E. Taxonomy / role map with counts | Review | draw.io by hand, using the rules below |
+| E. Taxonomy / role map with counts | Review | drawio by hand, using the rules below |
 | F. Results charts | All | `assets/paper_style.py` helpers |
 
 ## A. Empirical methodology pipeline
