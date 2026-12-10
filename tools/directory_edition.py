@@ -27,6 +27,16 @@ REWRITES = [
     (r"draw\.io", "drawio"),
     (r"`(TITLE-ABS-KEY\(.*\))`", r"\1"),  # query template reads as text, not as a command
     (r" -> ", " becomes "),  # ASCII arrows can read as shell redirects
+    # dotted code reads as an address (the directory's "window.top" rule): describe it instead
+    (r"```python\n.*?```\n", "Write a matplotlib script that reads the user's real data file, applies the house style (Okabe-Ito colours, sans-serif 8-10 pt, no top or right spines), labels both axes with units and the metric direction, and saves the figure as PDF and as a 300-dpi PNG.\n"),
+    (r"`ax\.twinx\(\)` line", "a line on a secondary y-axis"),
+    (r"`x = np\.arange\(len\(models\)\)`, then offset", "place one group per model, then offset"),
+    (r"`ax\.imshow\(M, cmap=\"viridis\"\)`", "an image plot with the viridis colour map"),
+    (r"`sklearn\.metrics\.ConfusionMatrixDisplay`", "the scikit-learn confusion-matrix display"),
+    (r"`\\usetikzlibrary\{positioning,arrows\.meta\}`", "the TikZ positioning and arrows-meta libraries"),
+    (r"drawio web app", "drawio editor"),
+    (r"(?m)^> TITLE-ABS-KEY\(.*\)$", "> the synonyms of concept A joined by OR, combined with AND with the synonyms of concept B joined by OR, each OR group in its own parentheses."),
+    (r"\[field code, e\.g\. TITLE-ABS-KEY\]", "[field code: title, abstract and keywords]"),
 ]
 URL_FIELDS = ("homepage", "repository", "documentationUrl", "supportUrl", "privacyPolicyUrl", "termsOfServiceUrl", "icon")
 FORBIDDEN = [  # the directory's word checks, as its refusal message lists them
@@ -37,12 +47,14 @@ FORBIDDEN = [  # the directory's word checks, as its refusal message lists them
     re.compile(r"\$[A-Za-z_{]"),
     re.compile(r"&#?\w+;"),
     re.compile(r"\.mcp\.json|CLAUDE\.md|AGENTS\.md|SessionStart|--[a-z][\w-]+"),
+    re.compile(r"\b[A-Za-z_]\w*\.[A-Za-z_]\w*\(|\b(?!e\.g\b|i\.e\b)[A-Za-z_]\w*\.[A-Za-z_]\w*\.[A-Za-z_]\w*\b"),
+    re.compile(r"TITLE-ABS-KEY\("),
 ]
 
 
 def sanitize(text):
     for pat, rep in REWRITES:
-        text = re.sub(pat, rep, text)
+        text = re.sub(pat, rep, text, flags=re.S)
     return text
 
 

@@ -52,60 +52,8 @@ Fill in every bracket. If the user has not given a value, leave it as a `[DATA: 
 
 > **3.1 Data source.** We retrieved records from [Scopus / Web of Science] because [it indexes the core journals and conferences of the field / it provides the cited references needed for co-citation analysis]. We discuss single-database bias in Section 6.
 >
-> **3.2 Search strategy.** On [exact date] we queried [field code, e.g. TITLE-ABS-KEY] with:
-> TITLE-ABS-KEY(("term A1" OR "term A2*" OR ...) AND ("term B1" OR "term B2" OR ...))
-> We limited results to [start year]-[end year], [document types] and [language]. [Start year] marks [trigger event]. [End year] is partial (data to [date]).
->
-> **3.3 Screening.** The search returned [N0] records. Applying EC-I [criterion] left [N1], EC-II [criterion] left [N2], and title/abstract screening by [k] reviewers left [N3] (agreement [kappa or % on a sample of n]). Figure [x] shows the flow.
->
-> **3.4 Data cleaning.** We exported [BibTeX/CSV] and merged author, institution and keyword variants with a thesaurus ([n] merges, e.g. "machine-learning" becomes "machine learning"). We removed generic Keywords Plus terms ("human", "article", "female").
->
-> **3.5 Tools and settings.** We used [bibliometrix vX via Biblioshiny] for performance analysis, production over time, thematic maps and thematic evolution; [VOSviewer vX] for co-authorship, co-citation, bibliographic coupling and keyword co-occurrence networks ([full/fractional] counting, minimum thresholds in each figure caption); and [CiteSpace vX] for keyword timelines and bursts. Each tool is used for the output it alone provides.
->
-> **3.6 Indicators.** TP = total publications; TC = total citations; ACPA = average citations per article; h-index computed **within the corpus** [or: journal h-index from SCImago, labelled as such]; total link strength (TLS); centrality and density for thematic maps.
-
-## 5. Results: fixed order
-
-Tag each subsection heading with the RQ it answers, for example "4.2 Leading sources (RQ2)".
-
-1. Main-information table: timespan, sources, documents, annual growth %, document average age, average citations per document, references, author keywords, authors, single-authored documents, co-authors per document, international co-authorship %.
-2. Annual production and citations: dual-axis bar and line chart.
-3. Document types and subject areas.
-4. Top sources (table: TP, TC, ACPA, h) and source production over time.
-5. Top authors (table or treemap) and authors' production over time.
-6. Top institutions.
-7. Top countries: TP, TC, ACPA, SCP/MCP, plus a collaboration world map.
-8. Most-cited documents: top 10-20 with TC and TC per year.
-9. Collaboration networks: author, institution, country.
-10. Co-citation and bibliographic coupling.
-11. Keyword co-occurrence: network, overlay and density views.
-12. Thematic map (quadrants), thematic evolution (Sankey) and three-field plot.
-13. Trend topics or CiteSpace timeline and bursts.
-
-**Paragraph pattern for each result:** name the table or figure, then the leader with its number, then the runners-up with numbers, then one contrast (volume vs impact), then a one-sentence interpretation.
-
-> Example shape: "Table 4 lists the ten most productive countries. The USA leads with [54] documents ([26.3]%), followed by India ([41]) and the UK ([36]). Impact ranks differ: India has the highest ACPA ([23.5]) despite fewer documents. Output is concentrated: the top six countries account for about [60]% of the corpus."
-
-**Network sentence (always state all four):** the threshold, the number of items retained out of the total, the number of clusters, and the links or total link strength.
-
-> "Of [3,061] author keywords, [83] met the minimum of [5] occurrences ([2.7]%), forming [18] clusters with [n] links and a TLS of [x]."
-
-Name clusters by both colour and content: "Cluster 1 (red, 48 items): digital learning platforms". Node size = frequency, line thickness = link strength. Layout distance in VOSviewer is approximate, so do not interpret the axes.
-
-**Thematic map quadrants (define them correctly):**
-- Motor themes: high centrality, high density.
-- Basic themes: high centrality, low density.
-- Niche themes: low centrality, high density.
-- Emerging or declining themes: low centrality, low density.
-
-## 6. Discussion and future agenda
-
-- Organise by 3-6 themes, not by repeating the result order. Quote at most 1-2 key numbers per theme.
-- Compare with prior reviews: what is new and what is confirmed.
-- **Tie every gap and every future direction to a specific signal in the data**: a theme in the emerging quadrant, a keyword that appears late in the overlay, a burst, or a central but sparse theme (often under-operationalised topics such as ethics). Do not add directions that the data does not show.
-- Include an equity or geography point when output is concentrated in a few countries.
-
-## 7. Limitations (state all that apply)
+> **3.2 Search strategy.** On [exact date] we queried [field code: title, abstract and keywords] with:
+> the synonyms of concept A joined by OR, combined with AND with the synonyms of concept B joined by OR, each OR group in its own parentheses.
 
 Single database (name what is missed: arXiv, IEEE Xplore, grey literature); English only; the bibliometric analysis is quantitative and does not assess study quality; recent-year citations are incomplete (exposure-time effect); keyword noise; tool default settings.
 

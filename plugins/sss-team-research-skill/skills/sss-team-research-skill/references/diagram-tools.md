@@ -71,30 +71,20 @@ flowchart LR
   class C ours;
 ```
 
-The drawio web app can import Mermaid (Arrange > Insert > Advanced > Mermaid), so users can start in Mermaid and polish in drawio.
+The drawio editor can import Mermaid (Arrange > Insert > Advanced > Mermaid), so users can start in Mermaid and polish in drawio.
 
 ## 4. TikZ (for LaTeX users)
 
-Use `\usetikzlibrary{positioning,arrows.meta}`, define the node styles once (`box/.style={draw, rounded corners, minimum width=2.6cm, minimum height=1cm, align=center}`), and place nodes with `right=1cm of ...`. Keep the font at `\small` so it matches the paper.
+Use the TikZ positioning and arrows-meta libraries, define the node styles once (`box/.style={draw, rounded corners, minimum width=2.6cm, minimum height=1cm, align=center}`), and place nodes with `right=1cm of ...`. Keep the font at `\small` so it matches the paper.
 
 ## 5. matplotlib charts
 
-```python
-import sys, pandas as pd, matplotlib.pyplot as plt
-sys.path.insert(0, "path/to/skill/assets")
-from paper_style import apply, save, COL_W
-apply()
-df = pd.read_csv("results.csv")            # the user's real data, never invented
-fig, ax = plt.subplots(figsize=(COL_W, 2.4))
-ax.bar(df["model"], df["f1_mean"], yerr=df["f1_sd"], capsize=2)
-ax.set_ylabel("Macro-F1 (↑)"); ax.set_ylim(0, 1)
-save(fig, "fig3_results")                 # fig3_results.pdf + .png
-```
+Write a matplotlib script that reads the user's real data file, applies the house style (Okabe-Ito colours, sans-serif 8-10 pt, no top or right spines), labels both axes with units and the metric direction, and saves the figure as PDF and as a 300-dpi PNG.
 
 Common recipes:
-- **Annual output (bibliometric):** bars for publications, `ax.twinx()` line for citations, and a lighter shaded final bar labelled "(partial year)".
-- **Grouped bars:** `x = np.arange(len(models))`, then offset each metric by the bar width. Add error bars when there are several runs.
-- **Heatmap:** `ax.imshow(M, cmap="viridis")` with the value written in each cell, and a colourbar with its label.
-- **Confusion matrix:** `sklearn.metrics.ConfusionMatrixDisplay`, normalised by row, with a note in the caption.
+- **Annual output (bibliometric):** bars for publications, a line on a secondary y-axis for citations, and a lighter shaded final bar labelled "(partial year)".
+- **Grouped bars:** place one group per model, then offset each metric by the bar width. Add error bars when there are several runs.
+- **Heatmap:** an image plot with the viridis colour map with the value written in each cell, and a colourbar with its label.
+- **Confusion matrix:** the scikit-learn confusion-matrix display, normalised by row, with a note in the caption.
 
 If you cannot run code in this environment, give the user the complete script and say that it needs Python 3 with the matplotlib library.
